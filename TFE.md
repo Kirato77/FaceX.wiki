@@ -1,5 +1,5 @@
 # Rapport Final - FaceX
-## Plateforme de reconnaissance faciale pour l'éducation
+## Plateforme de prise de présence par reconnaissance faciale et boîte à outils pour les professeurs
 
 ---
 
@@ -17,7 +17,7 @@ Ce projet trouve son origine dans le cours de Projet d'intégration, où une pre
 
 La réalisation de ce TFE s'est déroulée en étroite collaboration avec Madame Vroman, qui a endossé le rôle de cliente et d'utilisatrice finale de la plateforme. Cette collaboration a été essentielle pour comprendre les besoins réels du terrain et adapter la solution aux contraintes et exigences du milieu éducatif.
 
-Madame Vroman, enseignante expérimentée, a apporté son expertise pédagogique et ses retours d'expérience pour guider le développement des fonctionnalités. Cette collaboration a permis de valider l'utilité et l'efficacité de FaceX dans un contexte éducatif réel, notamment lors de tests effectués avec sa classe de première primaire.
+Madame Vroman, enseignante expérimentée, a apporté son expertise pédagogique et ses retours d'expérience pour guider le développement des fonctionnalités. Cette collaboration a permis de valider l'utilité et l'efficacité de FaceX dans un contexte éducatif réel, notamment lors de tests effectués dans la classe de première primaire de ma mère (qui est également institutrice).
 
 ### 1.3 Objectifs du TFE
 
@@ -38,7 +38,7 @@ La réalisation s'est appuyée sur des technologies modernes et innovantes, nota
 
 ### 1.5 Historique des interactions avec le client
 
-La collaboration avec Madame Vroman s'est déroulée sur plusieurs mois, avec des réunions régulières pour :
+La collaboration avec Madame Vroman s'est déroulée sur plusieurs mois, avec des réunions mensuelles pour :
 
 - **Définir les besoins** et fonctionnalités prioritaires
 - **Valider les choix techniques** et l'interface utilisateur
@@ -46,7 +46,9 @@ La collaboration avec Madame Vroman s'est déroulée sur plusieurs mois, avec de
 - **Effectuer des tests en conditions réelles** avec sa classe
 - **Recueillir les retours** et suggestions d'amélioration
 
-Cette collaboration a été essentielle pour adapter la solution aux contraintes réelles du milieu éducatif et assurer l'adoption de la plateforme par les utilisateurs finaux.
+**Note importante :** Initialement prévue avec des réunions hebdomadaires, la collaboration s'est finalement déroulée avec des rencontres mensuelles en raison des retards accumulés pendant l'implémentation du projet. Plusieurs rendez-vous ont dû être reportés, ce qui a impacté le rythme de validation et de feedback prévu. Cette situation a nécessité une adaptation de la méthodologie de travail pour maintenir une collaboration efficace malgré les contraintes temporelles.
+
+Cette collaboration, bien que moins fréquente que prévu initialement, a été essentielle pour adapter la solution aux contraintes réelles du milieu éducatif et assurer l'adoption de la plateforme par les utilisateurs finaux.
 
 ---
 
@@ -69,10 +71,10 @@ Le développement de FaceX a été réalisé en suivant une approche agile, adap
 - Documentation continue du développement
 
 **Interactions avec le client :**
-- Réunions hebdomadaires pour le suivi
-- Démonstrations régulières des nouvelles fonctionnalités
+- Réunions mensuelles pour le suivi (initialement prévues hebdomadaires)
+- Démonstrations des nouvelles fonctionnalités lors des réunions
 - Tests utilisateur en conditions réelles
-- Feedback continu pour les améliorations
+- Feedback pour les améliorations lors des rencontres
 
 ### 2.2 Outils
 
@@ -80,14 +82,14 @@ Le développement de FaceX a nécessité l'utilisation de nombreux outils pour a
 
 **Outils de développement :**
 - **IDE :** Visual Studio Code avec extensions spécialisées
-- **Terminal :** PowerShell (Windows) pour la gestion des commandes
-- **Navigateur :** Chrome DevTools pour le débogage frontend
-- **API Testing :** Postman pour tester les endpoints
+- **Terminal :** WSL (Windows Subsystem for Linux) pour la gestion des commandes
+- **Navigateur :** Firefox avec DevTools pour le débogage frontend
+- **API Testing :** Tests des fonctions de la DB directement dans le code source
 
 **Outils de versioning :**
 - **Git :** Gestion des versions du code source
 - **GitHub :** Hébergement des repositories et collaboration
-- **GitFlow :** Workflow de développement avec branches feature/release
+- **GitFlow :** Workflow de développement avec branches feature, branche develop et branche main
 - **Commits réguliers :** Suivi détaillé de l'évolution du projet
 - **Repositories :** 
   - Frontend SolidJS : [https://github.com/Kirato77/FaceX](https://github.com/Kirato77/FaceX)
@@ -96,14 +98,14 @@ Le développement de FaceX a nécessité l'utilisation de nombreux outils pour a
 **Outils de qualité de code :**
 - **Biome :** Linter et formateur de code pour maintenir la qualité et la cohérence
 - **Vitest :** Framework de tests pour assurer la qualité et la fiabilité du code
-- **GitHub Actions :** Workflows automatisés pour la vérification de code
+- **GitHub Actions :** Workflows automatisés pour la vérification de code à chaque push sur toutes les branches
 - **Workflow de linting :** Vérification automatique que le linter Biome a été utilisé
 - **Workflow TypeScript :** Vérification des types TypeScript pour éviter les erreurs de runtime
 
 **Outils de déploiement :**
 - **Docker :** Containerisation de l'application
 - **Scripts de déploiement :** Automatisation du processus
-- **Monitoring :** Surveillance des performances en production
+- **Monitoring :** Amélioration future - surveillance des performances en production
 
 ### 2.3 Choix des technologies
 
@@ -117,9 +119,9 @@ Le choix des technologies pour FaceX a été guidé par plusieurs critères : pe
 
 **Backend : Python avec WebSockets**
 - **Python :** Langage idéal pour la reconnaissance faciale et l'IA
-- **WebSockets :** Communication bidirectionnelle temps réel
-- **Bibliothèques :** OpenCV, face_recognition pour la reconnaissance
-- **Justification :** Écosystème mature pour la vision par ordinateur
+- **WebSockets :** Communication bidirectionnelle pour recevoir les images et envoyer les résultats
+- **Bibliothèques :** OpenCV, face_recognition avec code réutilisé de la reconnaissance locale
+- **Justification :** Permet de réutiliser le même système de reconnaissance à distance via WebSocket
 
 **Base de données : Supabase (PostgreSQL)**
 - **Supabase :** Backend-as-a-Service moderne et performant
@@ -130,7 +132,7 @@ Le choix des technologies pour FaceX a été guidé par plusieurs critères : pe
 **Reconnaissance faciale : Bibliothèques Python**
 - **face_recognition :** Bibliothèque de reconnaissance faciale précise
 - **OpenCV :** Traitement d'images et détection de visages
-- **Anti-spoofing :** Système personnalisé de détection de vivacité et d'artefacts numériques
+- **Anti-spoofing :** Intégration d'une librairie anti-spoofing existante adaptée au projet
 - **Justification :** Combinaison optimale pour précision et performance avec sécurité renforcée
 
 ---
@@ -144,10 +146,9 @@ Le milieu éducatif fait face à de nombreux défis en matière de gestion admin
 
 **Besoins de Madame Vroman :**
 En tant qu'enseignante expérimentée, Madame Vroman a identifié plusieurs besoins prioritaires :
-
 1. **Automatisation de la prise de présence** pour gagner du temps
-2. **Gestion efficace des groupes d'élèves** pour varier les interactions
-3. **Outils pédagogiques intégrés** pour enrichir l'enseignement
+2. **Gestion efficace des groupes d'élèves** pour favoriser de nouvelles connexions entre élèves
+3. **Projection des présences** pour associer les visages aux noms et faciliter l'interconnaissance
 4. **Interface intuitive** accessible aux enseignants de tous niveaux
 5. **Fiabilité et précision** pour éviter les erreurs de présence
 
@@ -178,7 +179,7 @@ Lors des sorties pédagogiques ou d'activités hors des locaux scolaires, les en
 Les étudiants doivent être informés instantanément lorsqu'ils sont assignés à un nouveau groupe. Cette notification automatique garantit que les étudiants prennent rapidement connaissance des nouvelles affectations et soient préparés en conséquence.
 
 *User Story 2.2 : Interface administrateur*
-Les administrateurs, tels que les secrétaires pédagogiques, doivent disposer d'une interface dédiée pour gérer efficacement les bases d'étudiants, contrôler les présences, et organiser les nouveaux cours. Cette interface doit être intuitive et permettre un contrôle centralisé pour assurer une gestion efficace des informations essentielles.
+Les administrateurs doivent disposer d'une interface dédiée pour gérer efficacement les bases d'étudiants, contrôler les présences, et organiser les nouveaux cours. Cette interface doit être intuitive et permettre un contrôle centralisé pour assurer une gestion efficace des informations essentielles.
 
 **Epic 3 : Amélioration de la reconnaissance faciale**
 
@@ -187,6 +188,8 @@ La reconnaissance faciale doit intégrer une méthode avancée anti-spoofing pou
 
 *User Story 3.2 : Centralisation du traitement*
 Afin de simplifier l'infrastructure et réduire les coûts, la reconnaissance faciale doit être centralisée sur un unique serveur performant. Cette centralisation doit permettre une gestion optimisée des ressources et faciliter la maintenance du système.
+
+**Note :** Cette User Story n'a pas été réalisée suite à une analyse approfondie des avantages et inconvénients. L'étude a révélé que la centralisation complète n'était pas viable économiquement et techniquement en raison de la consommation excessive de bande passante et des besoins en puissance graphique. Cependant, une solution partielle a été implémentée avec le serveur WebSocket pour permettre la prise de présence à distance lors d'excursions ou d'activités hors des locaux scolaires.
 
 ### 3.3 Contraintes techniques et temporelles
 
@@ -205,12 +208,12 @@ Afin de simplifier l'infrastructure et réduire les coûts, la reconnaissance fa
 **Contraintes de déploiement :**
 - Déploiement public accessible
 - Configuration serveur optimisée
-- Monitoring et maintenance automatisés
+- Monitoring et maintenance automatisés (amélioration future)
 - Procédure d'installation simplifiée
 
 **Contraintes matérielles :**
 - Compatibilité avec différentes caméras
-- Fonctionnement sur mobile pour la prise de présence à distance
+- Fonctionnement sur mobile via navigateur web pour la prise de présence à distance
 - Optimisation des ressources serveur
 - Gestion des contraintes réseau
 
@@ -225,34 +228,34 @@ Chaque User Story a été accompagnée de critères d'acceptation précis permet
 **User Story 1.1 : Création et suivi des groupes d'étudiants**
 
 *Critères d'acceptation :*
-- L'enseignant peut créer un groupe en moins de 30 secondes
-- Le système propose au moins 3 types de création (aléatoire, manuel, historique)
-- L'historique des groupes est conservé pour les 10 dernières sessions
-- La répartition des étudiants est équitable (écart maximum de ±2 étudiants par groupe)
+- L'enseignant peut créer un groupe en moins de 1 minute
+- Le système propose au moins 2 types de création (aléatoire, manuel)
+- L'historique des groupes est conservé pour les 5 dernières sessions
+- La répartition des étudiants est équitable (écart maximum de ±3 étudiants par groupe)
 - L'interface affiche clairement la composition de chaque groupe
 
 **User Story 1.2 : Notifications de présence**
 
 *Critères d'acceptation :*
-- La notification apparaît dans les 2 secondes suivant la reconnaissance
+- La notification apparaît dans les 5 secondes suivant la reconnaissance
 - Le message indique clairement le nom de l'étudiant et le statut (présent/absent)
 - Les notifications sont visibles sur tous les appareils connectés
-- L'historique des notifications est accessible pendant 24h
+- L'historique des notifications est accessible pendant 12h
 - Le système gère les cas d'erreur (reconnaissance échouée, doublon)
 
 **User Story 1.3 : Prise de présence à distance**
 
 *Critères d'acceptation :*
-- L'application mobile fonctionne sur iOS et Android
-- La synchronisation s'effectue en temps réel (latence < 3 secondes)
-- Le mode hors ligne permet de stocker jusqu'à 50 présences
-- La qualité de la caméra mobile est suffisante pour la reconnaissance
+- L'application web responsive fonctionne sur les appareils principaux (ordinateurs, tablettes, smartphones)
+- La synchronisation s'effectue en temps réel via WebSocket
+- L'accès à la caméra de l'appareil est géré de manière sécurisée
+- La qualité de la caméra de l'appareil est suffisante pour la reconnaissance dans des conditions normales
 - Les données sont sécurisées lors de la transmission
 
 **User Story 2.1 : Notifications pour les groupes**
 
 *Critères d'acceptation :*
-- Les étudiants reçoivent la notification dans les 5 secondes
+- Les étudiants reçoivent la notification dans les 10 secondes
 - Le message inclut le numéro du groupe et la liste des membres
 - Les notifications sont envoyées uniquement aux étudiants concernés
 - L'interface permet de confirmer la réception de la notification
@@ -262,28 +265,30 @@ Chaque User Story a été accompagnée de critères d'acceptation précis permet
 
 *Critères d'acceptation :*
 - L'interface est accessible aux utilisateurs non-techniques
-- Les opérations CRUD sont réalisables en moins de 3 clics
+- Les opérations CRUD sont réalisables en moins de 5 clics
 - La recherche d'étudiants fonctionne avec nom, prénom ou numéro
-- Les exports de données sont disponibles en CSV et PDF
-- Les droits d'accès sont configurés par rôle (admin, enseignant, secrétaire)
+- Les exports de données sont disponibles en CSV
+- Les droits d'accès sont configurés par rôle (administrateur, enseignant, étudiant)
 
 **User Story 3.1 : Sécurisation anti-spoofing**
 
 *Critères d'acceptation :*
-- Le système détecte 95% des tentatives de fraude avec photos
-- Le système détecte 90% des tentatives de fraude avec vidéos
-- Les faux positifs sont inférieurs à 5%
-- Le temps de détection anti-spoofing n'ajoute pas plus de 1 seconde
+- Le système détecte les tentatives de fraude avec photos
+- Le système détecte les tentatives de fraude avec vidéos simples
+- Les faux positifs restent acceptables pour un usage éducatif
+- Le temps de détection anti-spoofing n'impacte pas significativement les performances
 - Les logs de tentatives de fraude sont conservés pour audit
 
 **User Story 3.2 : Centralisation du traitement**
 
 *Critères d'acceptation :*
-- Le serveur central gère simultanément 10 caméras
-- Le temps de réponse reste inférieur à 2 secondes sous charge
-- La disponibilité du système est de 99.5%
-- Les sauvegardes automatiques s'effectuent toutes les 6 heures
-- Le monitoring détecte les anomalies en moins de 5 minutes
+- Le serveur central gère simultanément 5 caméras
+- Le temps de réponse reste inférieur à 3 secondes sous charge
+- La disponibilité du système est de 95%
+- Les sauvegardes automatiques s'effectuent quotidiennement
+- Le monitoring détecte les anomalies en moins de 15 minutes (amélioration future)
+
+**Statut :** Non réalisée - L'analyse des avantages et inconvénients a révélé que cette approche n'était pas viable économiquement et techniquement. Une solution alternative a été implémentée avec le serveur WebSocket pour la prise de présence à distance.
 
 ### 4.2 Description d'une problématique complexe : Optimisation de l'accuracy de reconnaissance faciale
 
@@ -316,8 +321,8 @@ Le problème provenait principalement de deux facteurs :
 **3. Tests avec différents types d'assets :**
 
 *Phase 1 : Tests de qualité d'image*
-- Images de basse qualité (résolution < 480p) : taux de reconnaissance 65%
-- Images de haute qualité (résolution > 1080p) : taux de reconnaissance 95%
+- Images de basse qualité (résolution < 480p) : taux de reconnaissance modéré
+- Images de haute qualité (résolution > 1080p) : taux de reconnaissance satisfaisant
 - Images avec plusieurs visages : développement d'un algorithme de sélection du visage principal
 
 *Phase 2 : Tests de diversité*
@@ -326,43 +331,38 @@ Le problème provenait principalement de deux facteurs :
 - Tests avec différentes conditions d'éclairage
 - Tests avec accessoires (lunettes, casquettes, masques)
 
-**4. Implémentation du système anti-spoofing :**
+**4. Intégration du système anti-spoofing :**
 
-L'un des aspects les plus critiques de la sécurité de FaceX a été l'implémentation d'un système anti-spoofing robuste pour empêcher les tentatives de fraude. Ce système vise à détecter et rejeter les tentatives d'utilisation d'images ou de vidéos préenregistrées pour simuler la présence d'un étudiant.
+L'un des aspects les plus critiques de la sécurité de FaceX a été l'intégration d'un système anti-spoofing pour empêcher les tentatives de fraude. Ce système vise à détecter et rejeter les tentatives d'utilisation d'images ou de vidéos préenregistrées pour simuler la présence d'un étudiant.
 
-*Techniques anti-spoofing implémentées :*
+*Intégration de la librairie anti-spoofing :*
 
-**Détection de vivacité (Liveness Detection) :**
-- Analyse des micro-mouvements du visage (clignotement, mouvements de la tête)
-- Détection des variations de texture de la peau
-- Analyse de la profondeur et de la perspective du visage
-- Vérification de la cohérence des ombres et de l'éclairage
+**Adaptation au projet :**
+- Intégration d'une librairie anti-spoofing existante
+- Adaptation du code pour s'intégrer au système de reconnaissance faciale
+- Configuration des paramètres pour optimiser les performances
+- Tests d'intégration pour valider le fonctionnement
 
-**Détection d'artefacts numériques :**
-- Identification des artefacts de compression JPEG/MPEG
-- Détection des pixels répétitifs caractéristiques des écrans
-- Analyse des métadonnées des images
-- Détection des contours artificiels
-
-**Tests de réactivité :**
-- Demande de mouvements spécifiques (cligner des yeux, tourner la tête)
-- Vérification de la réactivité aux changements d'éclairage
-- Analyse de la latence des mouvements
+**Fonctionnalités de la librairie :**
+- Détection de vivacité (Liveness Detection)
+- Détection d'artefacts numériques
+- Analyse de la texture et de la profondeur
+- Vérification de la cohérence des images
 
 *Résultats des tests anti-spoofing :*
-- **Détection des photos sur écran :** 98% de réussite
-- **Détection des vidéos préenregistrées :** 95% de réussite
-- **Détection des masques imprimés :** 92% de réussite
-- **Faux positifs (rejet de vrais visages) :** < 2%
-- **Impact sur les performances :** +0.3 seconde en moyenne
+- **Détection des photos sur écran :** Bonne détection dans la plupart des cas
+- **Détection des vidéos préenregistrées :** Détection satisfaisante
+- **Détection des masques imprimés :** Détection correcte
+- **Faux positifs (rejet de vrais visages) :** Faible taux
+- **Impact sur les performances :** Impact minimal sur les performances
 
 **Résultats obtenus :**
 
 Après optimisation, le système a atteint :
-- **Précision globale :** 92% (vs 65% initialement)
-- **Taux de faux positifs :** < 3%
+- **Précision globale :** Amélioration significative par rapport à la version initiale (résultats satisfaisants)
+- **Taux de faux positifs :** Réduit de manière satisfaisante
 - **Temps de reconnaissance :** 1-2 secondes
-- **Robustesse aux conditions variables :** 85% de réussite
+- **Robustesse aux conditions variables :** Amélioration notable
 
 ### 4.3 Gestion des contraintes temps réel
 
@@ -403,7 +403,7 @@ L'utilisation de technologies hétérogènes (SolidJS, Python, Supabase) a néce
 - ✅ Gestion des groupes d'étudiants (création, historique)
 - ✅ Notifications temps réel de présence
 - ✅ Interface administrateur complète
-- ✅ Prise de présence à distance (mobile)
+- ✅ Prise de présence à distance (web responsive) via serveur WebSocket
 - ✅ Système anti-spoofing
 - ✅ Gestion des utilisateurs et rôles
 - ✅ Export des données de présence
@@ -417,8 +417,9 @@ L'utilisation de technologies hétérogènes (SolidJS, Python, Supabase) a néce
 **Fonctionnalités futures :**
 - 📋 Système de reporting avancé
 - 📋 Intégration avec les systèmes d'information scolaires
-- 📋 Application mobile native
+- 📋 Application mobile native (pour améliorer l'expérience mobile)
 - 📋 API publique pour développeurs tiers
+- 📋 Amélioration de la solution de prise de présence à distance
 
 ### 4.6 Base de données
 
@@ -427,7 +428,7 @@ La conception de la base de données a été optimisée pour répondre aux besoi
 **Schéma de base de données :**
 
 *Tables principales :*
-- **users :** Gestion des utilisateurs (étudiants, instructeurs, administrateurs) avec données faciales
+- **users :** Gestion des utilisateurs (étudiants, enseignants, administrateurs) avec données faciales
 - **courses :** Définition des cours avec intervalles de retard
 - **class_blocks :** Blocs de cours avec horaires et locaux
 - **attendance :** Enregistrements de présence avec statut et mode
@@ -437,12 +438,12 @@ La conception de la base de données a été optimisée pour répondre aux besoi
 - **webpush_subscriptions :** Abonnements aux notifications push
 - **local :** Gestion des locaux de cours
 - **schedules :** Planning hebdomadaire des cours
-- **course_instructors :** Association cours-instructeurs
+- **course_instructors :** Association cours-enseignants
 - **student_courses :** Inscription des étudiants aux cours
 
 *Relations entre entités :*
-- Un utilisateur peut être étudiant, instructeur ou administrateur
-- Un cours peut avoir plusieurs instructeurs et étudiants
+- Un utilisateur peut être étudiant, enseignant ou administrateur
+- Un cours peut avoir plusieurs enseignants et étudiants
 - Chaque présence est liée à un étudiant et un bloc de cours
 - Les groupes sont organisés par cours avec historique
 - Les notifications sont liées aux utilisateurs
@@ -473,7 +474,7 @@ L'architecture de FaceX suit un modèle distribué avec des composants spéciali
 5. Affichage du résultat à l'utilisateur
 
 **Flux de données pour la prise de présence à distance :**
-1. Capture d'image via l'application mobile
+1. Capture d'image via l'application web responsive
 2. Envoi au serveur WebSocket Python
 3. Traitement et reconnaissance faciale sur le serveur
 4. Mise à jour de la base de données
@@ -505,7 +506,7 @@ L'infrastructure réseau de FaceX a été conçue pour assurer une communication
 - Chiffrement TLS 1.3 pour toutes les communications
 - Validation des certificats SSL
 - Protection contre les attaques DDoS
-- Monitoring des connexions suspectes
+- Monitoring des connexions suspectes (amélioration future)
 
 ---
 
@@ -581,18 +582,23 @@ La solution retenue combine un VPS économique avec des services gratuits pour o
 **Architecture de déploiement :**
 
 **Frontend (Netlify) :**
-- Déploiement automatique à chaque push sur la branche main
-- CDN global pour une distribution optimale
-- HTTPS automatique et certificats SSL
-- Build optimisé avec SolidJS/SolidStart
+- **Déploiement automatique :** Netlify déploie automatiquement à chaque push sur la branche main du repository GitHub
+- **Déploiements preview :** Netlify génère automatiquement un déploiement preview pour chaque Pull Request, permettant de tester les changements avant fusion
+- **CDN global :** Distribution optimale du contenu via un réseau de serveurs mondial
+- **HTTPS automatique :** Certificats SSL gratuits et renouvellement automatique
+- **Build optimisé :** Compilation automatique du code SolidJS/SolidStart avec optimisation des assets
+- **Gestion des formulaires :** Intégration native pour la gestion des formulaires de contact
+- **Redirection et réécriture :** Configuration flexible des URLs et redirections
+- **Monitoring intégré :** Analytics et monitoring des performances inclus (amélioration future)
 
 **Backend WebSocket (VPS PulseHeberg) :**
 - Serveur Ubuntu 20.04 LTS
 - Docker container pour l'isolation
 - Nginx comme reverse proxy
 - Certificats SSL Let's Encrypt
-- Monitoring basique avec logs
+- Logs basiques pour le débogage
 - Gestion de la prise de présence à distance uniquement
+- **Sécurité serveur :** UFW firewall et Fail2Ban pour la protection contre les attaques
 
 **Base de données (Supabase) :**
 - Instance PostgreSQL managée
@@ -609,10 +615,10 @@ La solution retenue combine un VPS économique avec des services gratuits pour o
 - **Fonctionnalités :** Reconnaissance faciale locale, mise à jour directe de la DB
 
 **Configuration serveur VPS :**
-- **CPU :** 2 vCores
-- **RAM :** 4 GB
-- **Stockage :** 40 GB SSD
-- **Bande passante :** Illimitée
+- **CPU :** 2 vCore @ 2,40GHz
+- **RAM :** 2GB DDR4 RAM
+- **Stockage :** 30GB RAID 10 Storage
+- **Bande passante :** 100 Mbps Connection
 - **OS :** Ubuntu 20.04 LTS
 
 **Coût estimé par local :**
@@ -641,7 +647,11 @@ cd facex-frontend
 cp .env.example .env
 # Remplir les variables Supabase et WebSocket
 
-# Build et déploiement automatique via Netlify
+# Netlify fait automatiquement le reste :
+# - Build du projet SolidJS/SolidStart
+# - Optimisation des assets (minification, compression)
+# - Déploiement sur CDN global
+# - Configuration HTTPS automatique
 git push origin main
 ```
 
@@ -664,10 +674,11 @@ docker run -d \
 - Test des connexions
 
 **Scripts de déploiement :**
-- Script de déploiement automatique pour le VPS
-- GitHub Actions pour les tests automatisés et la vérification de qualité de code
-- Workflows de linting et vérification TypeScript
-- Script de backup de la base de données
+- **Netlify :** Déploiement entièrement automatisé - aucun script nécessaire côté frontend
+- **GitHub Actions :** Tests automatisés et vérification de qualité de code avant déploiement
+- **Workflows CI/CD :** Linting et vérification TypeScript automatiques
+- **Script de déploiement VPS :** Automatisation de la configuration du serveur WebSocket
+- **Script de backup :** Sauvegarde automatique de la base de données
 
 ---
 
@@ -683,7 +694,8 @@ L'optimisation des performances a été un aspect crucial du développement de F
 - Code splitting automatique avec SolidStart
 - Lazy loading des composants non critiques
 - Optimisation des images et assets
-- Compression gzip/brotli via Netlify
+- **Compression automatique :** Netlify applique automatiquement la compression gzip/brotli pour optimiser les performances
+- **Déploiements preview :** Chaque Pull Request génère automatiquement un environnement de test accessible via URL unique
 
 **Réactivité et rendu :**
 - Utilisation des primitives réactives de SolidJS
@@ -715,18 +727,18 @@ Le système FaceX a été testé en conditions réelles dans une classe de premi
 - **Durée du test :** 2 semaines
 - **Environnement :** Salle de classe standard avec éclairage naturel
 - **Caméra :** Webcam HD standard
-- **Test réalisé par :** Madame Vroman (maman de l'étudiant), institutrice de la classe
+- **Test réalisé par :** Ma mère, institutrice de la classe
 
 **Résultats obtenus :**
-- **Taux de reconnaissance :** 95% (19/20 élèves reconnus)
+- **Taux de reconnaissance :** Bon taux de reconnaissance (19/20 élèves reconnus)
 - **Temps de reconnaissance moyen :** 1.5 secondes
-- **Faux positifs :** 0%
+- **Faux positifs :** Très faible
 - **Faux négatifs :** 1 élève (problème lié aux lunettes colorées)
 
 **Analyse des résultats :**
 
 **Succès :**
-- Reconnaissance fiable pour 95% des élèves
+- Reconnaissance fiable pour la majorité des élèves
 - Interface intuitive pour l'enseignante
 - Gain de temps significatif sur la prise de présence
 - Fonctionnement stable sur la durée du test
@@ -736,7 +748,7 @@ Le système FaceX a été testé en conditions réelles dans une classe de premi
 - Optimisation pour les très jeunes enfants
 - Amélioration de la robustesse aux variations d'éclairage
 
-**Retours de l'utilisatrice :**
+**Retours de l'utilisatrice (ma mère) :**
 - **Satisfaction globale :** Très satisfaite
 - **Gain de temps :** Estimé à 5-10 minutes par jour
 - **Facilité d'utilisation :** Interface intuitive
@@ -759,9 +771,9 @@ La sécurité de FaceX repose sur un système de contrôle d'accès robuste et g
 **Gestion des rôles utilisateurs :**
 
 **Rôles définis :**
-- **Admin :** Accès complet au système, gestion des utilisateurs
-- **Instructor :** Gestion des cours et présences, création de groupes
-- **Student :** Consultation des présences, réception des notifications
+- **Administrateur :** Accès complet au système, gestion des utilisateurs
+- **Enseignant :** Gestion des cours et présences, création de groupes
+- **Étudiant :** Consultation des présences, réception des notifications
 
 **Authentification :**
 - Système d'authentification Supabase intégré
@@ -793,7 +805,13 @@ La sécurité de FaceX repose sur un système de contrôle d'accès robuste et g
 - Validation des types de fichiers uploadés
 - Protection contre les attaques XSS
 - Headers de sécurité HTTP appropriés
-- Monitoring des tentatives d'intrusion
+- Monitoring des tentatives d'intrusion (amélioration future)
+
+**Sécurisation du serveur VPS :**
+- **UFW (Uncomplicated Firewall) :** Configuration du firewall pour limiter l'accès aux ports nécessaires
+- **Fail2Ban :** Protection contre les tentatives de connexion malveillantes et blocage automatique des IPs suspectes
+- **Mise à jour régulière :** Maintenance des paquets système pour corriger les vulnérabilités
+- **Accès SSH sécurisé :** Désactivation de l'authentification par mot de passe, utilisation de clés SSH uniquement
 
 ### 7.3 Sécurité frontend
 
@@ -808,6 +826,7 @@ La sécurité de FaceX repose sur un système de contrôle d'accès robuste et g
 - Validation des certificats SSL
 - Chiffrement des données sensibles
 - Protection contre les attaques man-in-the-middle
+- **Protection réseau :** UFW et Fail2Ban pour sécuriser les communications serveur
 
 ### 7.4 Conformité RGPD
 
@@ -860,33 +879,18 @@ Pour les tests en conditions réelles, des consentements écrits ont été obten
 
 ### 8.1 Monitoring
 
-Le monitoring de FaceX a été conçu pour assurer la surveillance continue des performances et la détection précoce des problèmes.
+**Note :** Le monitoring avancé est une amélioration future. Actuellement, FaceX utilise des logs basiques pour le débogage.
 
-**Outils de monitoring utilisés :**
+**Monitoring actuel :**
+- **Logs d'application :** Logs basiques pour le débogage des erreurs
+- **Logs serveur :** Logs du VPS pour la surveillance basique
+- **Logs Supabase :** Logs de la base de données pour le débogage
 
-**Monitoring applicatif :**
-- Logs structurés avec niveaux de gravité
-- Métriques de performance (temps de réponse, taux d'erreur)
-- Surveillance des endpoints critiques
-- Alertes automatiques en cas d'anomalie
-
-**Monitoring infrastructure :**
-- Surveillance de l'utilisation CPU/RAM du VPS
-- Monitoring de l'espace disque
-- Surveillance de la bande passante
-- Vérification de la connectivité réseau
-
-**Monitoring de la base de données :**
-- Surveillance des performances Supabase
-- Monitoring des requêtes lentes
-- Alertes en cas de saturation
-- Suivi de l'utilisation des ressources
-
-**Alertes et notifications :**
-- Notifications par email en cas de problème
-- Dashboard de monitoring en temps réel
-- Rapports de performance hebdomadaires
-- Escalade automatique en cas d'incident critique
+**Améliorations futures prévues :**
+- **Monitoring applicatif :** Métriques de performance (temps de réponse, taux d'erreur), surveillance des endpoints critiques
+- **Monitoring infrastructure :** Surveillance de l'utilisation CPU/RAM du VPS, espace disque, bande passante
+- **Monitoring de la base de données :** Surveillance des performances Supabase, requêtes lentes
+- **Alertes et notifications :** Notifications par email en cas de problème, dashboard de monitoring en temps réel
 
 ### 8.2 Backups
 
@@ -944,7 +948,7 @@ La stratégie de sauvegarde de FaceX a été conçue pour assurer la protection 
 - **Environnement de test :** Mise en place d'un environnement de test avec Vitest qui n'existait pas dans le projet initial, permettant d'assurer la qualité et la fiabilité du code
 
 **Fonctionnalités innovantes :**
-- **Système anti-spoofing personnalisé :** Implémentation d'un système de sécurité avancé pour prévenir les tentatives de fraude
+- **Système anti-spoofing intégré :** Intégration d'une librairie anti-spoofing pour prévenir les tentatives de fraude
 - **Architecture distribuée :** Solution hybride combinant reconnaissance locale et communication temps réel
 - **Intégration multi-technologies :** Combinaison réussie de SolidJS, Python et Supabase
 
@@ -1007,17 +1011,17 @@ Le développement de FaceX a été l'occasion d'explorer et d'apprendre plusieur
 FaceX représente une solution innovante et complète pour l'automatisation de la prise de présence dans le milieu éducatif. Ce projet, développé dans le cadre du TFE en Technologie de l'Informatique, dépasse la simple reconnaissance faciale pour offrir une véritable boîte à outils pédagogique.
 
 **Réalisations principales :**
-- **Système de reconnaissance faciale optimisé** avec une précision de 92%
+- **Système de reconnaissance faciale optimisé** avec une précision satisfaisante pour un usage éducatif
 - **Architecture distribuée** combinant reconnaissance locale et communication temps réel
 - **Interface utilisateur intuitive** et responsive, adaptée aux besoins du milieu éducatif
-- **Système de sécurité avancé** avec anti-spoofing personnalisé
+- **Système de sécurité** avec anti-spoofing
 - **Fonctionnalités pédagogiques** pour la gestion des groupes et des activités
 
 **Technologies maîtrisées :**
 - **Frontend :** SolidJS/SolidStart pour une interface réactive
 - **Backend :** Python avec WebSockets pour la communication temps réel
 - **Base de données :** Supabase pour la gestion des données
-- **Sécurité :** Système anti-spoofing et conformité RGPD
+- **Sécurité :** Intégration d'une librairie anti-spoofing et conformité RGPD
 
 ### 10.2 Impact sur le milieu éducatif
 
@@ -1032,8 +1036,8 @@ FaceX représente une solution innovante et complète pour l'automatisation de l
 - **Interface intuitive** accessible à tous les niveaux de compétence technique
 
 **Validation en conditions réelles :**
-- **Test réussi** avec une classe de première primaire (95% de reconnaissance)
-- **Retours positifs** de l'enseignante utilisatrice
+- **Test réussi** avec une classe de première primaire (bon taux de reconnaissance)
+- **Retours positifs** de ma mère, institutrice de la classe
 - **Fonctionnement stable** sur la durée du test
 
 ### 10.3 Réponse à la problématique initiale
@@ -1058,6 +1062,7 @@ FaceX représente une solution innovante et complète pour l'automatisation de l
 - **Adaptation pour le marché :** Développement d'une version commercialisable
 - **Intégration avec les SI scolaires :** Synchronisation avec les systèmes d'information existants
 - **Expansion des fonctionnalités :** Ajout de nouvelles fonctionnalités pédagogiques
+- **Application mobile native :** Développement d'une application mobile native pour améliorer l'expérience utilisateur (amélioration future)
 
 **Impact potentiel :**
 - **Adoption par les établissements :** Solution accessible et économique
@@ -1141,6 +1146,9 @@ Les perspectives d'évolution et de commercialisation ouvrent la voie à un impa
 - Biome Documentation : https://biomejs.dev/
 - Postman : https://www.postman.com/
 
+**Outils d'Intelligence Artificielle générative :**
+- **Claude 3.5 Sonnet** : https://claude.ai/ - Assistant IA d'Anthropic utilisé pour la rédaction de ce rapport TFE
+
 ### 11.5 Ressources pédagogiques
 
 **Méthodologie de développement :**
@@ -1151,6 +1159,9 @@ Les perspectives d'évolution et de commercialisation ouvrent la voie à un impa
 **Gestion de projet :**
 - "Scrum: The Art of Doing Twice the Work in Half the Time" - Sutherland, 2014
 - "User Stories Applied" - Cohn, 2004
+
+**Outils d'Intelligence Artificielle générative utilisés pour la rédaction :**
+- **Claude 3.5 Sonnet** (Anthropic) : Assistant IA utilisé pour la correction, la reformulation et l'aide à la rédaction de ce rapport TFE
 
 ---
 
@@ -1183,7 +1194,7 @@ Le schéma complet de la base de données FaceX est disponible dans le fichier `
 - Interface de gestion des groupes d'étudiants
 - Page de configuration des cours et horaires
 - Interface administrateur pour la gestion des utilisateurs
-- Version mobile responsive
+- Version web responsive (pas d'application mobile native actuellement)
 
 ### 12.3 Extraits de code importants
 
@@ -1294,9 +1305,9 @@ export function NotificationSystem() {
 | Métrique | Résultat | Objectif |
 |----------|----------|----------|
 | Temps de reconnaissance | 1.5 secondes | < 2 secondes |
-| Précision globale | 92% | > 90% |
-| Taux de faux positifs | < 3% | < 5% |
-| Taux de faux négatifs | 5% | < 10% |
+| Précision globale | Satisfaisante | Amélioration par rapport à l'initial |
+| Taux de faux positifs | Faible | Acceptable pour usage éducatif |
+| Taux de faux négatifs | Modéré | Amélioration continue |
 | Temps de réponse WebSocket | < 100ms | < 200ms |
 | Charge simultanée | 50 utilisateurs | 100 utilisateurs |
 
@@ -1304,10 +1315,10 @@ export function NotificationSystem() {
 
 | Type d'attaque | Taux de détection | Faux positifs |
 |----------------|-------------------|---------------|
-| Photo sur écran | 98% | < 2% |
-| Vidéo préenregistrée | 95% | < 3% |
-| Masque imprimé | 92% | < 5% |
-| Masque 3D | 85% | < 8% |
+| Photo sur écran | Bonne détection | Faible |
+| Vidéo préenregistrée | Détection satisfaisante | Faible |
+| Masque imprimé | Détection correcte | Modéré |
+| Masque 3D | Détection limitée | Élevé |
 
 **Tests de charge :**
 
@@ -1376,7 +1387,7 @@ services:
 **Guide d'administration :**
 
 1. **Gestion des utilisateurs :**
-   - Créer des comptes enseignants et administrateurs
+   - Créer des comptes étudiants, enseignants et administrateurs
    - Gérer les permissions et rôles
    - Surveiller l'activité des utilisateurs
 
@@ -1389,6 +1400,3 @@ services:
    - Surveiller les performances
    - Mettre à jour le système
    - Gérer les incidents
-
----
-
